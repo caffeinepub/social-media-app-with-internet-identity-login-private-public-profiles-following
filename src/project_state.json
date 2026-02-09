@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Social media-style app with Internet Identity authentication, user profiles with public/private visibility, followers/friends-based access control, and image + 30-second video uploads.",
+  "architectural_notes": [
+    "Auth constraints: only Internet Identity is supported; no traditional signup/login/passwords.",
+    "No Google Sign-In support.",
+    "No forgot-password flow (no email/password auth)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimal monochrome app logo mark (app-logo.dim_512x512.png)\n- Soft illustrative empty-state graphic with abstract shapes (empty-feed-illustration.dim_1200x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-authentication-using-internet-identity-only-with-a-signed-in-signed-out-app-shell-that-gates-all-social-features-behind-an-authenticated-session",
+      "title": "Implement authentication using Internet Identity only, with a signed-in/signed-out app shell that gates all social features behind an authenticated session.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-and-persist-user-profiles-keyed-by-authenticated-principal-including-display-name-bio-optional-avatar-image-optional-and-a-visibility-setting-public-or-private-provide-ui-to-view-and-edit-the-signed-in-user-s-profile-and-visibility-setting",
+      "title": "Create and persist user profiles keyed by authenticated principal, including: display name, bio (optional), avatar image (optional), and a visibility setting (public or private). Provide UI to view and edit the signed-in user’s profile and visibility setting.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-following-system-users-can-follow-unfollow-other-users-view-follower-following-lists-and-for-private-profiles-request-access-that-requires-approval-by-the-private-account-owner-approved-follower",
+      "title": "Implement a following system: users can follow/unfollow other users, view follower/following lists, and (for private profiles) request access that requires approval by the private account owner (approved follower).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-content-posting-with-uploads-allow-a-signed-in-user-to-upload-images-and-short-videos-maximum-duration-30-seconds-persist-post-metadata-author-timestamp-type-caption-optional-and-store-the-media-content-on-the-internet-computer",
+      "title": "Implement content posting with uploads: allow a signed-in user to upload images and short videos (maximum duration 30 seconds). Persist post metadata (author, timestamp, type, caption optional) and store the media content on the Internet Computer.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-enforce-access-control-for-viewing-profiles-and-posts-public-profiles-posts-are-visible-to-everyone-private-profiles-posts-are-visible-only-to-the-profile-owner-and-approved-followers",
+      "title": "Enforce access control for viewing profiles and posts: public profiles/posts are visible to everyone; private profiles/posts are visible only to the profile owner and approved followers.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-core-screens-and-navigation-for-the-social-app-home-feed-explore-user-search-profile-self-and-others-upload-flow-and-settings-profile-edit-privacy-sign-out",
+      "title": "Provide core screens and navigation for the social app: Home feed, Explore/User search, Profile (self and others), Upload flow, and Settings (profile edit + privacy + sign out).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-coherent-visual-theme-and-design-system-usage-across-the-app-typography-spacing-color-palette-component-styling-with-a-distinct-style-appropriate-for-a-modern-media-sharing-app-avoid-blue-purple-as-the-primary-palette",
+      "title": "Add a coherent visual theme and design system usage across the app (typography, spacing, color palette, component styling) with a distinct style appropriate for a modern media-sharing app; avoid blue/purple as the primary palette.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-basic-client-side-and-backend-side-validation-and-error-handling-for-profile-creation-editing-follow-requests-approvals-and-media-uploads-file-type-video-duration-show-user-facing-errors-in-english",
+      "title": "Implement basic client-side and backend-side validation and error handling for: profile creation/editing, follow requests/approvals, and media uploads (file type + video duration). Show user-facing errors in English.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Implement authentication via Internet Identity (no traditional password login)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "User profiles with public/private visibility setting",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Following/friends system to control access to private accounts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Upload and view images and short videos (up to 30 seconds)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Enforce access control: private accounts visible only to approved followers/friends",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Social media app with Internet Identity login, private/public profiles, following, and image/30s video uploads",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

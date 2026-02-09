@@ -1,0 +1,288 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Media-sharing social app (frontend) with Internet Identity auth, profiles, follow system, and uploads",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Internet Identity-only authentication with signed-in/signed-out shell that gates social features behind an authenticated session.",
+      "acceptanceCriteria": [
+        "When signed out, the app shows a clear call-to-action to sign in with Internet Identity.",
+        "When signed in, the UI shows the authenticated principal and provides a sign-out action."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the top-level app shell that uses the selected authorization component’s Internet Identity flow to gate all social routes behind an authenticated session and expose sign-in/sign-out actions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AuthGate.tsx",
+          "operation": "create",
+          "description": "Add an AuthGate wrapper that renders a signed-out screen (Internet Identity CTA) or the authenticated app layout, using the selected authorization component guidance for login/logout and cache clearing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SignedOutScreen.tsx",
+          "operation": "create",
+          "description": "Create a signed-out screen with a clear Internet Identity sign-in CTA, and include the generated logo asset at frontend/public/assets/generated/app-logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/src/components/TopBar.tsx",
+          "operation": "create",
+          "description": "Add a top bar that shows the authenticated principal (shortened display) and a sign-out button; ensure sign-out clears React Query cache and returns to signed-out UI per authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSession.ts",
+          "operation": "create",
+          "description": "Create a small session hook that derives isAuthenticated, principal display, and provides a centralized logout routine (clearing cached app data) built on the existing useInternetIdentity hook per authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the QueryClient is available for global cache clearing on logout and that the app mounts the authenticated shell cleanly (no social content rendered before auth state is resolved)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Create/view/edit the signed-in user profile (display name, optional bio, optional avatar, public/private visibility) persisted by principal.",
+      "acceptanceCriteria": [
+        "A signed-in user who has no profile yet is prompted to create one.",
+        "Profile updates persist across refresh and can be retrieved later.",
+        "Visibility can be toggled between public and private and is persisted."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useProfile.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to load/update the caller profile and fetch other users’ profiles via the typed backend interface, following the selected authorization component guidance to avoid profile-setup modal flash. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Create a first-run profile setup dialog shown only when authenticated and getCallerUserProfile returns null (requires display name; optional bio/avatar; visibility). Use shadcn-ui dialog/form primitives (compose only; do not modify components under frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "create",
+          "description": "Create a profile screen that supports viewing self and other profiles, showing display name, bio, avatar (if present), follower/following summary, and a posts grid/list; include an edit affordance for self."
+        },
+        {
+          "path": "frontend/src/pages/SettingsPage.tsx",
+          "operation": "create",
+          "description": "Create settings screen that includes profile edit, privacy/visibility toggle, and sign-out; use shadcn-ui form controls (compose only; do not modify components under frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/AvatarMedia.tsx",
+          "operation": "create",
+          "description": "Create a reusable avatar renderer that supports optional avatar media via the selected blob-storage component by using ExternalBlob.getDirectURL() when available. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Following system UI: follow/unfollow, view follower/following lists, and private-profile follow requests with approve/deny for the owner.",
+      "acceptanceCriteria": [
+        "Users can follow/unfollow public profiles and see their follow state reflected immediately in the UI.",
+        "For private profiles, a follow request is created instead of immediate access, and the private account owner can approve/deny requests.",
+        "Follower/following counts and lists are shown on profile pages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useFollow.ts",
+          "operation": "create",
+          "description": "Create React Query hooks/mutations to load follow status and trigger follow/approve actions, with optimistic UI where safe and with robust error rollbacks."
+        },
+        {
+          "path": "frontend/src/components/FollowButton.tsx",
+          "operation": "create",
+          "description": "Add a follow/unfollow/request button component that reflects follow state (approved/pending/rejected) and updates immediately on action; display clear English messages for private follow requests."
+        },
+        {
+          "path": "frontend/src/components/FollowRequestsPanel.tsx",
+          "operation": "create",
+          "description": "Add an owner-only panel on private accounts to list pending requests and allow approve/deny actions (as supported by backend capabilities), with loading and error states."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "modify",
+          "description": "Wire follow UI into profile pages (other-user follow button; self pending request management when private) and render follower/following summary sections consistently."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Content posting with media uploads: images and videos up to 30 seconds, optional caption, and render posts in profile and feeds.",
+      "acceptanceCriteria": [
+        "The upload UI supports selecting an image or a video file and adding an optional caption.",
+        "Videos longer than 30 seconds are rejected on the client with a clear error message before upload completes.",
+        "After a successful upload, the new post appears in the author’s profile and relevant feeds."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/UploadPage.tsx",
+          "operation": "create",
+          "description": "Create an upload flow screen: choose image/video, preview, optional caption, visibility selection, and submit; enforce file-type validation and client-side 30-second duration limit for videos before creating the post."
+        },
+        {
+          "path": "frontend/src/hooks/usePosts.ts",
+          "operation": "create",
+          "description": "Add React Query hooks to fetch posts for a user and a mutation to create posts; integrate the selected blob-storage component by constructing ExternalBlob from bytes and using upload progress hooks for UI progress. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/MediaPreview.tsx",
+          "operation": "create",
+          "description": "Add a media preview component that can render image/video and display duration (when applicable), and uses ExternalBlob.getDirectURL() for playback/streaming once available per blob-storage guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/PostCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable post renderer (author, timestamp, caption, media) for feed/profile contexts, supporting both image and video content."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "modify",
+          "description": "Load and render the author’s posts and show newly created posts after upload by invalidating/refetching queries when the upload succeeds."
+        },
+        {
+          "path": "frontend/src/pages/HomeFeedPage.tsx",
+          "operation": "create",
+          "description": "Create a home feed screen that displays relevant posts (as provided by available backend read capabilities) and shows intentional empty/loading/error states; include the generated empty-state illustration at frontend/public/assets/generated/empty-feed-illustration.dim_1200x800.png when feed is empty."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Access control UX for viewing private profiles/posts: show restricted UI and avoid rendering protected content when not approved.",
+      "acceptanceCriteria": [
+        "Attempting to view a private profile without approval shows a restricted-state UI (e.g., “This account is private”) and does not fetch/return protected posts.",
+        "Approved followers can view private posts in the UI without errors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PrivateAccountNotice.tsx",
+          "operation": "create",
+          "description": "Create a restricted-state UI component for private accounts (e.g., “This account is private”) that can also surface pending-request status and next steps."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "modify",
+          "description": "Enforce privacy-aware rendering: if the viewed profile is private and the viewer is neither the owner nor approved, render PrivateAccountNotice and do not attempt to render protected posts; handle authorization errors gracefully with a consistent message."
+        },
+        {
+          "path": "frontend/src/hooks/useAccessRules.ts",
+          "operation": "create",
+          "description": "Add a small helper hook to determine ownership vs other user (by principal comparison using the Internet Identity identity) and to map follow status/profile visibility into UI access decisions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Core screens and navigation: Home feed, Explore/user search, Profile (self/others), Upload, Settings.",
+      "acceptanceCriteria": [
+        "Users can navigate between Home, Explore/Search, Upload, Profile, and Settings using a consistent navigation pattern.",
+        "Explore/Search supports searching users by display name and opening their profiles.",
+        "Profile pages show posts grid/list and follower/following info, respecting privacy rules."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "create",
+          "description": "Create a consistent authenticated layout (top bar + bottom navigation) used by all core screens; use shadcn-ui primitives where appropriate (compose only; do not modify components under frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/BottomNav.tsx",
+          "operation": "create",
+          "description": "Create a bottom navigation with Home, Explore, Upload, Profile, Settings; ensure consistent active state styling and keyboard accessibility."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the core screens into navigation (simple route/state-based navigation), including parameterized navigation to other users’ profiles from search results and from post authors."
+        },
+        {
+          "path": "frontend/src/pages/ExplorePage.tsx",
+          "operation": "create",
+          "description": "Create an explore/search screen that searches users by display name (using available backend read capabilities) and navigates to selected user profiles; include loading/empty/error states."
+        },
+        {
+          "path": "frontend/src/pages/ProfilePage.tsx",
+          "operation": "modify",
+          "description": "Ensure ProfilePage supports both self and other-user modes (based on selected principal) and is reachable from bottom nav (self) and Explore results (others)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Coherent modern visual theme/design system usage across the app (non-blue/purple primary palette) with consistent states.",
+      "acceptanceCriteria": [
+        "All main screens share consistent layout structure, typography scale, and component styling.",
+        "Primary UI color is not blue or purple; theme is applied consistently to buttons, links, and navigation.",
+        "Empty/loading/error states are styled consistently and look intentional."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global styles and Tailwind base layer with CSS variables for the app theme, setting a primary palette that is not blue or purple; define consistent typography and spacing defaults used throughout."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Align Tailwind theme tokens to the chosen non-blue/purple primary palette via existing CSS variable-based color system and ensure typography/animation plugins remain intact."
+        },
+        {
+          "path": "frontend/src/components/StateMessage.tsx",
+          "operation": "create",
+          "description": "Create a shared component for empty/loading/error states with consistent styling and English messaging across screens."
+        },
+        {
+          "path": "frontend/src/pages/HomeFeedPage.tsx",
+          "operation": "modify",
+          "description": "Apply the shared theme and StateMessage patterns (empty/loading/error) and use the generated illustration at frontend/public/assets/generated/empty-feed-illustration.dim_1200x800.png for a polished empty feed experience."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Client-side validation and error handling for profile edits, follow actions, and media uploads; show English errors and loading states.",
+      "acceptanceCriteria": [
+        "Invalid actions (e.g., uploading unsupported file types) return clear errors and do not corrupt state.",
+        "The UI displays actionable error messages in English and recovers gracefully (no blank screens).",
+        "Loading states are shown for network actions (sign-in, fetch profile, upload, follow/unfollow)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/validation.ts",
+          "operation": "create",
+          "description": "Add shared validators for profile fields (display name required), media file type checks, and video duration checks (<= 30s) returning user-friendly English error strings."
+        },
+        {
+          "path": "frontend/src/lib/errors.ts",
+          "operation": "create",
+          "description": "Create utilities to normalize backend/agent errors into safe, actionable English messages (including authorization failures) for consistent UI rendering."
+        },
+        {
+          "path": "frontend/src/pages/UploadPage.tsx",
+          "operation": "modify",
+          "description": "Wire validation + user-facing error display (file type + 30s duration) and show loading/progress UI during upload and post creation; prevent submission on invalid input."
+        },
+        {
+          "path": "frontend/src/pages/SettingsPage.tsx",
+          "operation": "modify",
+          "description": "Add client-side validation for profile editing and clear inline errors; show loading indicators during save/update operations."
+        },
+        {
+          "path": "frontend/src/components/FollowButton.tsx",
+          "operation": "modify",
+          "description": "Add robust loading/disabled states and actionable error display for follow/unfollow/request actions; ensure UI recovers on failures (no stuck pending state)."
+        },
+        {
+          "path": "frontend/src/components/FollowRequestsPanel.tsx",
+          "operation": "modify",
+          "description": "Add validation-aware UI behavior for request approvals (disable while loading; show English error messages when actions fail) and ensure graceful recovery."
+        }
+      ]
+    }
+  ]
+}

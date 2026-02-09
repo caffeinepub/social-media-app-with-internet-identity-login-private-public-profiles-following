@@ -1,0 +1,177 @@
+{
+  "kind": "build_request",
+  "title": "Social media app with Internet Identity login, private/public profiles, following, and image/30s video uploads",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement authentication using Internet Identity only, with a signed-in/signed-out app shell that gates all social features behind an authenticated session.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3",
+          "msg-4"
+        ],
+        "quotes": [
+          "Only Internet Identity login is supported.",
+          "yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When signed out, the app shows a clear call-to-action to sign in with Internet Identity.",
+        "When signed in, the UI shows the authenticated principal and provides a sign-out action.",
+        "Backend methods that create/update user data reject anonymous callers."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create and persist user profiles keyed by authenticated principal, including: display name, bio (optional), avatar image (optional), and a visibility setting (public or private). Provide UI to view and edit the signed-in user’s profile and visibility setting.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "private accounts can only be seen by their followers and friends",
+          "yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A signed-in user who has no profile yet is prompted to create one.",
+        "Profile updates persist across refresh and can be retrieved later.",
+        "Visibility can be toggled between public and private and is persisted."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a following system: users can follow/unfollow other users, view follower/following lists, and (for private profiles) request access that requires approval by the private account owner (approved follower).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "private accounts can only be seen by their followers and friends"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can follow/unfollow public profiles and see their follow state reflected immediately in the UI.",
+        "For private profiles, a follow request is created instead of immediate access, and the private account owner can approve/deny requests.",
+        "Follower/following counts and lists are shown on profile pages."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement content posting with uploads: allow a signed-in user to upload images and short videos (maximum duration 30 seconds). Persist post metadata (author, timestamp, type, caption optional) and store the media content on the Internet Computer.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "one can upload images and short 30 sec videos.",
+          "yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The upload UI supports selecting an image or a video file and adding an optional caption.",
+        "Videos longer than 30 seconds are rejected on the client with a clear error message before upload completes.",
+        "After a successful upload, the new post appears in the author’s profile and relevant feeds."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Enforce access control for viewing profiles and posts: public profiles/posts are visible to everyone; private profiles/posts are visible only to the profile owner and approved followers.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "private accounts can only be seen by their followers and friends"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Attempting to view a private profile without approval shows a restricted-state UI (e.g., “This account is private”) and does not fetch/return protected posts.",
+        "Backend read methods that return private profile data/posts verify the caller is the owner or an approved follower.",
+        "Approved followers can view private posts in the UI without errors."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Provide core screens and navigation for the social app: Home feed, Explore/User search, Profile (self and others), Upload flow, and Settings (profile edit + privacy + sign out).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "Create the app based on the above description",
+          "yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can navigate between Home, Explore/Search, Upload, Profile, and Settings using a consistent navigation pattern.",
+        "Explore/Search supports searching users by display name and opening their profiles.",
+        "Profile pages show posts grid/list and follower/following info, respecting privacy rules."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add a coherent visual theme and design system usage across the app (typography, spacing, color palette, component styling) with a distinct style appropriate for a modern media-sharing app; avoid blue/purple as the primary palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All main screens share consistent layout structure, typography scale, and component styling.",
+        "Primary UI color is not blue or purple; theme is applied consistently to buttons, links, and navigation.",
+        "Empty/loading/error states are styled consistently and look intentional."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement basic client-side and backend-side validation and error handling for: profile creation/editing, follow requests/approvals, and media uploads (file type + video duration). Show user-facing errors in English.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "one can upload images and short 30 sec videos."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Invalid actions (e.g., approving a request that doesn’t exist, uploading unsupported file types) return clear errors and do not corrupt state.",
+        "The UI displays actionable error messages in English and recovers gracefully (no blank screens).",
+        "Loading states are shown for network actions (sign-in, fetch profile, upload, follow/unfollow)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Internet Identity as the only authentication method (no username/password, no Google Sign-In, no forgot-password flow).",
+    "Backend must remain a single Motoko actor with all logic in backend/main.mo (no multi-canister or external databases).",
+    "Do not modify files under frontend/src/components/ui or other immutablePaths; compose those components instead."
+  ],
+  "nonGoals": [
+    "Implement Google Sign-In.",
+    "Implement email/password signup, login, or password reset.",
+    "Add real-time messaging/chat or push notifications.",
+    "Add external storage/CDN for media files."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal monochrome app logo mark (app-logo.dim_512x512.png)",
+      "Soft illustrative empty-state graphic with abstract shapes (empty-feed-illustration.dim_1200x800.png)"
+    ],
+    "edits": []
+  }
+}

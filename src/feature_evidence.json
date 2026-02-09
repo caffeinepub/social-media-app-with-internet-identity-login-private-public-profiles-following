@@ -1,0 +1,190 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-authentication-using-internet-identity-only-with-a-signed-in-signed-out-app-shell-that-gates-all-social-features-behind-an-authenticated-session",
+      "featureTitle": "Implement authentication using Internet Identity only, with a signed-in/signed-out app shell that gates all social features behind an authenticated session.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/SignedOutScreen.tsx",
+        "frontend/src/components/TopBar.tsx",
+        "frontend/src/hooks/useSession.ts",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-and-persist-user-profiles-keyed-by-authenticated-principal-including-display-name-bio-optional-avatar-image-optional-and-a-visibility-setting-public-or-private-provide-ui-to-view-and-edit-the-signed-in-user-s-profile-and-visibility-setting",
+      "featureTitle": "Create and persist user profiles keyed by authenticated principal, including: display name, bio (optional), avatar image (optional), and a visibility setting (public or private). Provide UI to view and edit the signed-in user’s profile and visibility setting.",
+      "files": [
+        "frontend/src/components/AvatarMedia.tsx",
+        "frontend/src/components/ProfileSetupDialog.tsx",
+        "frontend/src/pages/ProfilePage.tsx",
+        "frontend/src/pages/SettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-following-system-users-can-follow-unfollow-other-users-view-follower-following-lists-and-for-private-profiles-request-access-that-requires-approval-by-the-private-account-owner-approved-follower",
+      "featureTitle": "Implement a following system: users can follow/unfollow other users, view follower/following lists, and (for private profiles) request access that requires approval by the private account owner (approved follower).",
+      "files": [
+        "frontend/src/components/FollowButton.tsx",
+        "frontend/src/pages/ProfilePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-content-posting-with-uploads-allow-a-signed-in-user-to-upload-images-and-short-videos-maximum-duration-30-seconds-persist-post-metadata-author-timestamp-type-caption-optional-and-store-the-media-content-on-the-internet-computer",
+      "featureTitle": "Implement content posting with uploads: allow a signed-in user to upload images and short videos (maximum duration 30 seconds). Persist post metadata (author, timestamp, type, caption optional) and store the media content on the Internet Computer.",
+      "files": [
+        "frontend/src/components/MediaPreview.tsx",
+        "frontend/src/components/PostCard.tsx",
+        "frontend/src/pages/HomeFeedPage.tsx",
+        "frontend/src/pages/ProfilePage.tsx",
+        "frontend/src/pages/UploadPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-enforce-access-control-for-viewing-profiles-and-posts-public-profiles-posts-are-visible-to-everyone-private-profiles-posts-are-visible-only-to-the-profile-owner-and-approved-followers",
+      "featureTitle": "Enforce access control for viewing profiles and posts: public profiles/posts are visible to everyone; private profiles/posts are visible only to the profile owner and approved followers.",
+      "files": [
+        "frontend/src/components/PrivateAccountNotice.tsx",
+        "frontend/src/hooks/useAccessRules.ts",
+        "frontend/src/pages/ProfilePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-core-screens-and-navigation-for-the-social-app-home-feed-explore-user-search-profile-self-and-others-upload-flow-and-settings-profile-edit-privacy-sign-out",
+      "featureTitle": "Provide core screens and navigation for the social app: Home feed, Explore/User search, Profile (self and others), Upload flow, and Settings (profile edit + privacy + sign out).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/components/BottomNav.tsx",
+        "frontend/src/pages/ExplorePage.tsx",
+        "frontend/src/pages/ProfilePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-coherent-visual-theme-and-design-system-usage-across-the-app-typography-spacing-color-palette-component-styling-with-a-distinct-style-appropriate-for-a-modern-media-sharing-app-avoid-blue-purple-as-the-primary-palette",
+      "featureTitle": "Add a coherent visual theme and design system usage across the app (typography, spacing, color palette, component styling) with a distinct style appropriate for a modern media-sharing app; avoid blue/purple as the primary palette.",
+      "files": [
+        "frontend/src/components/StateMessage.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/HomeFeedPage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-basic-client-side-and-backend-side-validation-and-error-handling-for-profile-creation-editing-follow-requests-approvals-and-media-uploads-file-type-video-duration-show-user-facing-errors-in-english",
+      "featureTitle": "Implement basic client-side and backend-side validation and error handling for: profile creation/editing, follow requests/approvals, and media uploads (file type + video duration). Show user-facing errors in English.",
+      "files": [
+        "frontend/src/components/FollowButton.tsx",
+        "frontend/src/lib/errors.ts",
+        "frontend/src/lib/validation.ts",
+        "frontend/src/pages/SettingsPage.tsx",
+        "frontend/src/pages/UploadPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

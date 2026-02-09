@@ -1,0 +1,72 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T11:03:31.534Z",
+  "summary": "Diff adds a Motoko backend actor with profiles, posts, and follow-request state plus a frontend app shell gated by Internet Identity, navigation scaffolding, and several UI components (signed-out screen, profile setup dialog, follow button, private notice, post card/media preview, theming and error normalization). Some requested behaviors (notably follow approvals/denials, unfollow, follower/following lists/counts, uploads validation) are not verifiable due to truncation/omitted files, but there is at least one unrequested “admin token” access-control initialization mechanism on the frontend.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Private-profile follow requests can be approved/denied by the private account owner; follower/following lists and counts are shown on profile pages; follow/unfollow is supported.",
+      "reason": "Backend shows a follow-request map and followUser logic (pending/approved), and the frontend shows a Follow button and private notice, but the diff evidence does not show any implemented UI or backend methods for approving/denying requests, unfollowing, or returning follower/following lists/counts.",
+      "evidence": [
+        "backend/main.mo (truncated): defines FollowStatus and followRequests; shows followUser but no approval/deny/list methods in shown portion",
+        "frontend/src/components/FollowButton.tsx: only supports follow and displays pending/approved states",
+        "frontend/src/hooks/useQueries.ts (truncated): begins useAcceptFollowRequest but implementation is truncated/not shown",
+        "frontend/src/components/PrivateAccountNotice.tsx: shows restricted UI but no approval workflow"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Secret admin-token based access-control initialization via a URL parameter (caffeineAdminToken) and a backend method _initializeAccessControlWithSecret.",
+      "reason": "BuildRequest requires Internet Identity as the only authentication method and does not request any secret-token/URL-parameter administrative bootstrap mechanism.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts: reads getSecretParameter('caffeineAdminToken') and calls actor._initializeAccessControlWithSecret(adminToken)"
+      ]
+    },
+    {
+      "description": "Brand/footer attribution link to caffeine.ai and decorative heart character in the signed-out screen footer.",
+      "reason": "Not requested in the BuildRequest requirements, constraints, or acceptance criteria.",
+      "evidence": [
+        "frontend/src/components/SignedOutScreen.tsx: footer contains \"Built with ❤️ using caffeine.ai\""
+      ]
+    }
+  ],
+  "confidence": 0.55,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/AvatarMedia.tsx",
+    "frontend/src/components/BottomNav.tsx",
+    "frontend/src/components/FollowButton.tsx",
+    "frontend/src/components/MediaPreview.tsx",
+    "frontend/src/components/PostCard.tsx",
+    "frontend/src/components/PrivateAccountNotice.tsx",
+    "frontend/src/components/ProfileSetupDialog.tsx",
+    "frontend/src/components/SignedOutScreen.tsx",
+    "frontend/src/components/StateMessage.tsx",
+    "frontend/src/components/TopBar.tsx",
+    "frontend/src/hooks/useAccessRules.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useSession.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/errors.ts",
+    "frontend/src/lib/validation.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/ExplorePage.tsx",
+    "frontend/src/pages/HomeFeedPage.tsx",
+    "frontend/src/pages/ProfilePage.tsx",
+    "frontend/src/pages/SettingsPage.tsx",
+    "frontend/src/pages/UploadPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
